@@ -9,7 +9,11 @@ const { errorHandler, notFound } = require("./middleware/errorHandler");
 const app = express();
 
 const corsOptions = {
-  origin: process.env.CORS_ORIGIN || "http://localhost:5173",
+  origin: [
+    "https://anjalipatial4354-cm.github.io",
+    "http://localhost:5173",
+    ...(process.env.CORS_ORIGIN ? [process.env.CORS_ORIGIN] : []),
+  ],
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
 };
